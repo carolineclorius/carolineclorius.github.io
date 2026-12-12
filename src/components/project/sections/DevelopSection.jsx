@@ -56,7 +56,7 @@ function DevelopSection({ data = {}, project }) {
           {["Mellemrum", "Vuuh"].includes(project) ? (
             <ProjectImprovements data={data.designProcess} />
           ) : (
-            <DesignProcessSection data={data.designProcess} />
+            <DesignProcessSection data={data.designProcess} project={project} />
           )}
         </ScrollReveal>
       )}
@@ -72,6 +72,7 @@ function DevelopSection({ data = {}, project }) {
             changes={data.testing.changes}
             quote={data.testing.quote}
             imageSize={data.testing.imageSize}
+            project={project}
           />
         </ScrollReveal>
       )}

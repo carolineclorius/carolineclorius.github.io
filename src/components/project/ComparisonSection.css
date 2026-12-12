@@ -32,19 +32,35 @@
   gap: 1.5rem;
 }
 
-/* Arrange feedback and changes in two columns */
-.comparison-section__text-grid {
+/* Two cards side by side: feedback + before, changes + after */
+.comparison-section__cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 4rem;
+  align-items: stretch;
+  column-gap: 1.5rem;
+}
+
+/* Cards, like the cards in Visual identity */
+/* The cards share their rows (subgrid), so the lists and the
+   before/after screens start at the same height in both cards */
+.comparison-section__card {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 2.5rem;
+
+  min-width: 0;
+  padding: 2rem;
+
+  background: var(--lysegraa);
+  border-radius: 3rem;
 }
 
 /* Arrange heading and list */
 .comparison-section__text {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1.5rem;
   min-width: 0;
 }
 
@@ -89,23 +105,15 @@
   padding: 1.5rem 4rem;
 }
 
-/* Arrange the before and after figures */
-.comparison-section__images {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4rem;
-  align-items: start;
-}
-
 /* Arrange each label and image */
 .comparison-section__figure {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 1.5rem;
 
-  min-width: 0;
   margin: 0;
+  min-width: 0;
 }
 
 /* Centre the before and after labels */
@@ -116,6 +124,8 @@
 /* Display the full testing image */
 .comparison-section__image {
   display: block;
+  /* Rounded corners, same as the screenshots in LA SECONDE */
+  border-radius: 0.5rem;
   width: 100%;
   max-width: 28rem;
   height: auto;
@@ -123,6 +133,12 @@
 
 .comparison-section--small .comparison-section__image {
   max-width: 18rem;
+}
+
+/* Rumly: every phone on the page shows at the same width (17rem).
+   The SVG has 17px of padding around a 378px-wide phone. */
+.comparison-section--rumly .comparison-section__image {
+  max-width: 18.53rem;
 }
 
 /* Mobile layout */
@@ -140,9 +156,14 @@
     gap: 1rem;
   }
 
-  .comparison-section__text-grid,
-  .comparison-section__images {
+  .comparison-section__card {
+    padding: 1.5rem;
+    border-radius: 2rem;
+  }
+
+  .comparison-section__cards {
     grid-template-columns: 1fr;
+    row-gap: 1.5rem;
   }
 
   .comparison-section__quote {
