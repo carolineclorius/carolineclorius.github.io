@@ -665,9 +665,7 @@ const lumina = {
     },
 
     reflection: [
-      "Research challenged my initial focus on the product and showed that the moments around music were just as important.",
-      "Combining survey data with interviews helped turn broad patterns into a clear design direction.",
-      "User testing showed how small changes in hierarchy and presentation could make the experience clearer and more engaging.",
+      "Research challenged my initial focus on the product and showed that the moments around music were just as important. Combining survey data with interviews helped turn broad patterns into a clear design direction. User testing showed how small changes in hierarchy and presentation could make the experience clearer and more engaging.",
     ],
   },
 };

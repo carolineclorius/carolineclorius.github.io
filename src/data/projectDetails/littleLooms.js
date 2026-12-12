@@ -741,9 +741,7 @@ const littleLooms = {
     },
 
     reflection: [
-      "Research helped us balance a playful visual identity with the clarity needed in a retail experience.",
-      "Designing for both children and parents showed me how visual expression can build emotion while usability builds trust.",
-      "Developing the visual identity across the webshop and campaign material taught me the importance of a consistent brand experience.",
+      "Research helped us balance a playful visual identity with the clarity needed in a retail experience. Designing for both children and parents showed me how visual expression can build emotion while usability builds trust. Developing the visual identity across the webshop and campaign material taught me the importance of a consistent brand experience.",
     ],
   },
 };

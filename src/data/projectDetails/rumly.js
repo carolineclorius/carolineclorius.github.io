@@ -714,9 +714,7 @@ const rumly = {
     },
 
     reflection: [
-      "Research showed me that roomie matching is not only about practical compatibility, but also about trust, personality and everyday habits.",
-      "Translating user needs into the visual identity helped me understand how tone, colour and interaction design can make a sensitive process feel more reassuring.",
-      "Designing the matching experience taught me to balance detailed information with a simple and approachable user journey.",
+      "Research showed me that roomie matching is not only about practical compatibility, but also about trust, personality and everyday habits. Translating user needs into the visual identity helped me understand how tone, colour and interaction design can make a sensitive process feel more reassuring. Designing the matching experience taught me to balance detailed information with a simple and approachable user journey.",
     ],
   },
 };
