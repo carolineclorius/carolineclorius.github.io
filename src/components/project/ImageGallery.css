@@ -30,7 +30,7 @@
 }
 
 .image-gallery__description {
-  max-width: 50rem;
+  max-width: var(--text-width);
   margin: 0;
 }
 

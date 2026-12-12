@@ -40,7 +40,7 @@
 }
 
 .wireframes-section__description {
-  max-width: 68rem;
+  max-width: var(--text-width);
 }
 
 /* Each group is a card, like the cards in Visual identity */

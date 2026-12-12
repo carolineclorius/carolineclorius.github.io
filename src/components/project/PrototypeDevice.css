@@ -7,7 +7,7 @@
 }
 
 .prototype__description {
-  max-width: 55rem;
+  max-width: var(--text-width);
   margin: 0;
 }
 
