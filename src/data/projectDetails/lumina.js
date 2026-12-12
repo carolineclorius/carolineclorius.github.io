@@ -25,9 +25,6 @@ import luminaWireframe from "../../assets/images/lumina/develop/wireframes/wiref
 // Visual identity
 import luminaMoodboard from "../../assets/images/lumina/develop/visual-identity/moodboard.svg";
 
-import luminaPrimaryColors from "../../assets/images/lumina/develop/visual-identity/primary-colors.svg";
-import luminaSecondaryColors from "../../assets/images/lumina/develop/visual-identity/secondary-colors.svg";
-
 import luminaPrimaryButtons from "../../assets/images/lumina/develop/visual-identity/primary-buttons.svg";
 import luminaSecondaryButtons from "../../assets/images/lumina/develop/visual-identity/secondary-buttons.svg";
 import luminaInputField from "../../assets/images/lumina/develop/visual-identity/input-field.svg";
@@ -37,7 +34,6 @@ import luminaTopNavIcons from "../../assets/images/lumina/develop/visual-identit
 import luminaFolderIcons from "../../assets/images/lumina/develop/visual-identity/folder-icons.svg";
 import luminaOtherIcons from "../../assets/images/lumina/develop/visual-identity/other-icons.svg";
 
-import luminaColorRating from "../../assets/images/lumina/develop/visual-identity/color-rating.svg";
 import luminaProductCard from "../../assets/images/lumina/develop/visual-identity/product-card.svg";
 
 import luminaGraphicElements from "../../assets/images/lumina/develop/visual-identity/graphic-elements.svg";
@@ -444,20 +440,12 @@ const lumina = {
       colors: {
         primary: {
           title: "Primary colors",
-
-          image: {
-            src: luminaPrimaryColors,
-            alt: "Lumina Audio primary color palette",
-          },
+          values: ["#282119", "#65371F", "#E6D8BD", "#FAFAFA"],
         },
 
         secondary: {
           title: "Secondary colors",
-
-          image: {
-            src: luminaSecondaryColors,
-            alt: "Lumina Audio secondary color palette",
-          },
+          values: ["#A54D27", "#C97338"],
         },
       },
 
@@ -533,15 +521,6 @@ const lumina = {
             ],
           },
           {
-            title: "Color and rating indications",
-            layout: "rating",
-
-            image: {
-              src: luminaColorRating,
-              alt: "Lumina Audio color selectors and rating indicators",
-            },
-          },
-          {
             title: "Product card",
             layout: "product",
 
@@ -566,12 +545,10 @@ const lumina = {
 
       logos: {
         title: "Logo",
+        description: "The complete logo used as the main brand identifier.",
 
         items: [
           {
-            title: "Primary logo",
-            description: "The complete logo used as the main brand identifier.",
-
             image: {
               src: luminaPrimaryLogo,
               alt: "Lumina Audio primary logo",

@@ -29,13 +29,10 @@ import inAppWireframes from "../../assets/images/rumly/in-app.svg";
 
 //Visual identity
 import rumlyMoodboard from "../../assets/images/rumly/moodboard.svg";
-import rumlyPrimaryColors from "../../assets/images/rumly/primary-colors.svg";
-import rumlySecondaryColors from "../../assets/images/rumly/secondary-colors.svg";
 
 import rumlyPrimaryButton from "../../assets/images/rumly/primary-button.svg";
 import rumlySecondaryButtons from "../../assets/images/rumly/secondary-buttons.svg";
 import rumlyInputField from "../../assets/images/rumly/input-field.svg";
-import rumlyMatchScore from "../../assets/images/rumly/match-score.svg";
 import rumlyTopNavIcons from "../../assets/images/rumly/top-nav.svg";
 import rumlyFilteringIcons from "../../assets/images/rumly/filtering.svg";
 import rumlyBottomNavIcons from "../../assets/images/rumly/bot-nav.svg";
@@ -494,18 +491,12 @@ const rumly = {
       colors: {
         primary: {
           title: "Primary colors",
-          image: {
-            src: rumlyPrimaryColors,
-            alt: "Rumly primary color palette",
-          },
+          values: ["#F67405", "#DAD74C", "#4B0129", "#FAF5EC"],
         },
 
         secondary: {
           title: "Secondary colors",
-          image: {
-            src: rumlySecondaryColors,
-            alt: "Rumly secondary color palette",
-          },
+          values: ["#29232A", "#F5DCE9", "#FFFBFB"],
         },
       },
 
@@ -532,13 +523,6 @@ const rumly = {
             image: {
               src: rumlyInputField,
               alt: "Rumly message input field",
-            },
-          },
-          {
-            title: "Match score",
-            image: {
-              src: rumlyMatchScore,
-              alt: "Rumly compatibility match score component",
             },
           },
           {

@@ -35,9 +35,6 @@ import littleLoomsPhoneCheckoutPage from "../../assets/images/littlelooms/develo
 //visual identity
 import littleLoomsMoodboard from "../../assets/images/littlelooms/develop/visual-identity/moodboard.svg";
 
-import littleLoomsPrimaryColors from "../../assets/images/littlelooms/develop/visual-identity/primary-colors.svg";
-import littleLoomsSecondaryColors from "../../assets/images/littlelooms/develop/visual-identity/secondary-colors.svg";
-
 import littleLoomsPrimaryButtons from "../../assets/images/littlelooms/develop/visual-identity/primary-buttons.svg";
 import littleLoomsSecondaryButtons from "../../assets/images/littlelooms/develop/visual-identity/secondary-buttons.svg";
 import littleLoomsInputField from "../../assets/images/littlelooms/develop/visual-identity/input-field.svg";
@@ -495,18 +492,12 @@ const littleLooms = {
       colors: {
         primary: {
           title: "Primary colors",
-          image: {
-            src: littleLoomsPrimaryColors,
-            alt: "Little Looms primary color palette",
-          },
+          values: ["#4A2F2C", "#F5EFE6", "#E8DCCD"],
         },
 
         secondary: {
           title: "Secondary colors",
-          image: {
-            src: littleLoomsSecondaryColors,
-            alt: "Little Looms secondary color palette",
-          },
+          values: ["#E9ACC8", "#BFD1F4", "#C7D38C", "#F4D77A", "#B8474F", "#F8B553"],
         },
       },
 

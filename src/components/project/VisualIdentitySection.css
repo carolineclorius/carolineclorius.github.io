@@ -44,12 +44,11 @@
   max-width: 68rem;
 }
 
-/* Main two-column layout */
+/* Main layout */
 .visual-identity__layout {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(11rem, 1fr);
+  display: flex;
+  flex-direction: column;
   gap: 1.5rem;
-  align-items: stretch;
 }
 
 .visual-identity__main {
@@ -233,31 +232,47 @@
   margin: 0 0 0.5rem;
 }
 
-/* Colors sidebar */
+/* Colors (below moodboard) */
 .visual-identity__colors {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 6rem;
+  gap: 1.5rem;
 
-  padding: 3rem 2rem;
+  padding: 2rem;
+}
+
+.visual-identity__colors > h3,
+.visual-identity__colors > p {
+  margin: 0;
+}
+
+.visual-identity__color-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem 8rem;
 }
 
 .visual-identity__color-group {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .visual-identity__color-group h3 {
-  align-self: flex-start;
   margin: 0 0 1.5rem;
 }
 
-.visual-identity__color-image {
-  display: block;
-  width: min(100%, 8rem);
-  height: auto;
+.visual-identity__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.visual-identity__swatch {
+  width: 5rem;
+  height: 5rem;
+  border: 1px solid var(--graa);
+  border-radius: 50%;
 }
 
 /* Logo variations */
@@ -330,15 +345,19 @@
 /* Little Looms only */
 .visual-identity--little-looms .visual-identity__components {
   display: grid;
-  grid-template-columns: max-content max-content;
+  grid-template-columns:
+    minmax(0, 20.5rem)
+    minmax(0, 12.5rem)
+    minmax(0, 13rem)
+    minmax(0, 13rem);
+  grid-template-rows: auto auto auto 1fr;
   grid-template-areas:
-    "primary icons"
-    "secondary icons"
-    "input icons"
-    "profile hover";
-  column-gap: 3rem;
-  row-gap: 3rem;
-  justify-content: start;
+    "primary icons profile hover"
+    "secondary icons profile hover"
+    "input icons profile hover"
+    ". icons profile hover";
+  gap: 2.5rem 3rem;
+  justify-content: space-between;
   align-items: start;
 }
 
@@ -366,11 +385,49 @@
   grid-area: hover;
 }
 
-.visual-identity--little-looms .visual-identity__component:nth-child(4),
-.visual-identity--little-looms .visual-identity__component:nth-child(6) {
-  width: 14rem;
+.visual-identity--little-looms .visual-identity__component {
+  width: 100%;
 }
 
+/* Same scale for primary and secondary buttons */
+.visual-identity--little-looms
+  .visual-identity__component:nth-child(1)
+  .visual-identity__component-image {
+  width: min(100%, 16rem);
+}
+
+.visual-identity--little-looms
+  .visual-identity__component:nth-child(2)
+  .visual-identity__component-image {
+  width: min(100%, 12.75rem);
+}
+
+/* Input field is larger than the buttons' scale so its text
+   looks the same size as the button text */
+.visual-identity--little-looms
+  .visual-identity__component:nth-child(3)
+  .visual-identity__component-image {
+  width: min(100%, 20.5rem);
+}
+
+/* Icons at one optical size (~18px glyphs, same as Rumly).
+   The 24px glyphs sit in SVGs of different sizes, so scale each by 0.75 */
+.visual-identity--little-looms
+  .visual-identity__subcomponent--top-nav
+  .visual-identity__subcomponent-image,
+.visual-identity--little-looms
+  .visual-identity__subcomponent--bottom-nav
+  .visual-identity__subcomponent-image {
+  width: 12.375rem;
+}
+
+.visual-identity--little-looms
+  .visual-identity__subcomponent--filtering
+  .visual-identity__subcomponent-image {
+  width: 1.875rem;
+}
+
+/* Profile card and hover card at matching sizes */
 .visual-identity--little-looms
   .visual-identity__component:nth-child(4)
   .visual-identity__component-image,
@@ -381,6 +438,22 @@
   width: 100%;
   max-width: none;
   height: auto;
+}
+
+/* The SVGs have different shadow padding around the same 296px card,
+   so offset them to make the visible cards equal width and top-aligned */
+.visual-identity--little-looms
+  .visual-identity__component:nth-child(4)
+  .visual-identity__component-image {
+  width: 118.24%;
+  margin: -9.12% 0 0 -9.12%;
+}
+
+.visual-identity--little-looms
+  .visual-identity__component:nth-child(6)
+  .visual-identity__component-image {
+  width: 107.03%;
+  margin: -2.16% 0 0 -3.51%;
 }
 
 /* Shared visual sizes */
@@ -405,12 +478,59 @@
 }
 
 /* Rumly only */
-.visual-identity--rumly
-  .visual-identity__component:nth-child(1)
-  .visual-identity__component-image {
-  width: min(100%, 14rem);
+.visual-identity--rumly .visual-identity__components {
+  grid-template-columns:
+    minmax(0, 17rem)
+    minmax(0, 14rem)
+    minmax(0, 11rem);
+  grid-template-rows: repeat(3, auto);
+  grid-template-areas:
+    "primary icons profile"
+    "secondary icons profile"
+    "input icons profile";
+  gap: 3.5rem 3rem;
+  justify-content: space-between;
 }
 
+/* Icons at one shared scale (32px icon = 2rem) */
+.visual-identity--rumly .visual-identity__subcomponents {
+  gap: 2rem;
+}
+
+.visual-identity--rumly
+  .visual-identity__subcomponent--top-nav
+  .visual-identity__subcomponent-image {
+  width: 8rem;
+}
+
+.visual-identity--rumly
+  .visual-identity__subcomponent--filtering
+  .visual-identity__subcomponent-image {
+  width: 2rem;
+}
+
+.visual-identity--rumly
+  .visual-identity__subcomponent--bottom-nav
+  .visual-identity__subcomponent-image {
+  width: 14rem;
+}
+
+.visual-identity--rumly .visual-identity__component {
+  width: 100%;
+}
+
+.visual-identity--rumly .visual-identity__component:nth-child(4) {
+  grid-area: icons;
+}
+
+.visual-identity--rumly .visual-identity__component:nth-child(5) {
+  grid-area: profile;
+}
+
+/* Same scale for buttons and input field */
+.visual-identity--rumly
+  .visual-identity__component:nth-child(1)
+  .visual-identity__component-image,
 .visual-identity--rumly
   .visual-identity__component:nth-child(2)
   .visual-identity__component-image {
@@ -420,19 +540,17 @@
 .visual-identity--rumly
   .visual-identity__component:nth-child(3)
   .visual-identity__component-image {
-  width: min(100%, 16rem);
+  width: min(100%, 16.3rem);
 }
 
+/* Profile card: offset the SVG's shadow padding so the visible card fills
+   the column and lines up with the headings */
 .visual-identity--rumly
-  .visual-identity__component:nth-child(4)
+  .visual-identity__component:nth-child(5)
   .visual-identity__component-image {
-  width: min(100%, 18rem);
-}
-
-.visual-identity--rumly
-  .visual-identity__component:nth-child(6)
-  .visual-identity__component-image {
-  width: min(100%, 10rem);
+  width: 111.9%;
+  max-width: none;
+  margin: -4.76% 0 0 -5.95%;
 }
 
 /* Default layout for Rumly and Little Looms */
@@ -445,16 +563,17 @@
 /* Lumina only */
 .visual-identity--lumina .visual-identity__components {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.9fr);
+  grid-template-columns:
+    max-content
+    max-content
+    max-content
+    minmax(0, 22rem);
   grid-template-areas:
-    "primary icons"
-    "secondary icons"
-    "input rating"
-    "mode rating"
-    "product product";
+    "primary secondary mode input"
+    "product product product icons";
 
-  column-gap: 4rem;
-  row-gap: 3rem;
+  gap: 4rem 5rem;
+  justify-content: space-between;
   align-items: start;
 }
 
@@ -478,56 +597,75 @@
   grid-area: icons;
 }
 
-.visual-identity--lumina .visual-identity__component--rating {
-  grid-area: rating;
-}
-
 .visual-identity--lumina .visual-identity__component--product {
   grid-area: product;
 }
 
-/* Lumina image sizes */
-/* Lumina image sizes */
+/* Lumina image sizes: one shared scale (85% of Figma size) */
 .visual-identity--lumina
   .visual-identity__component--primary
   .visual-identity__component-image {
-  width: min(100%, 7rem);
+  width: min(100%, 8.2rem);
 }
 
 .visual-identity--lumina
   .visual-identity__component--secondary
   .visual-identity__component-image {
-  width: min(100%, 5rem);
+  width: min(100%, 6.7rem);
 }
 
 .visual-identity--lumina
   .visual-identity__component--input
   .visual-identity__component-image {
-  width: min(100%, 16rem);
+  width: min(100%, 22rem);
 }
 
 .visual-identity--lumina
   .visual-identity__component--mode
   .visual-identity__component-image {
-  width: min(100%, 8rem);
+  width: min(100%, 9.2rem);
+}
+
+/* Icons at one optical size (~18px glyphs, same as Rumly).
+   The 24px glyphs sit in SVGs of different sizes, so scale each by 0.75 */
+.visual-identity--lumina
+  .visual-identity__component--icons
+  .visual-identity__subcomponents {
+  gap: 1.75rem;
 }
 
 .visual-identity--lumina
   .visual-identity__component--icons
   .visual-identity__subcomponent-image {
-  width: min(100%, 10rem);
+  max-width: 100%;
 }
 
 .visual-identity--lumina
-  .visual-identity__component--rating
-  .visual-identity__component-image {
-  width: min(100%, 10rem);
+  .visual-identity__component--icons
+  .visual-identity__subcomponent:nth-child(1)
+  .visual-identity__subcomponent-image {
+  width: 14.625rem;
 }
+
+.visual-identity--lumina
+  .visual-identity__component--icons
+  .visual-identity__subcomponent:nth-child(2)
+  .visual-identity__subcomponent-image {
+  width: 7.8rem;
+}
+
+.visual-identity--lumina
+  .visual-identity__component--icons
+  .visual-identity__subcomponent:nth-child(3)
+  .visual-identity__subcomponent-image {
+  width: 11.625rem;
+}
+
 
 .visual-identity--lumina
   .visual-identity__component--product
   .visual-identity__component-image {
-  width: min(100%, 34rem);
+  width: min(100%, 38.25rem);
 }
 
 /* Bottom layout */
@@ -543,6 +681,48 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
   align-items: stretch;
+}
+
+/* Lumina: center the content of both cards so they carry equal weight */
+.visual-identity--lumina .visual-identity__graphic-elements,
+.visual-identity--lumina .visual-identity__logos {
+  display: flex;
+  flex-direction: column;
+}
+
+.visual-identity--lumina .visual-identity__graphic-elements p,
+.visual-identity--lumina .visual-identity__logos > p {
+  max-width: 65rem;
+  margin: 0 0 2rem;
+}
+
+.visual-identity--lumina .visual-identity__logos > h3 {
+  margin-bottom: 1.5rem;
+}
+
+.visual-identity--lumina .visual-identity__graphic-elements-image {
+  flex: 1;
+  max-height: 14rem;
+  object-position: center;
+}
+
+.visual-identity--lumina .visual-identity__logo-grid {
+  flex: 1;
+  grid-template-columns: 1fr;
+  align-content: center;
+  justify-items: center;
+}
+
+.visual-identity--lumina .visual-identity__logo {
+  align-items: center;
+  max-width: 18rem;
+  text-align: center;
+}
+
+.visual-identity--lumina .visual-identity__logo-image {
+  width: 14rem;
+  max-height: none;
+  margin-bottom: 0;
 }
 
 /* LA SECONDE - Visual exploration */
@@ -594,65 +774,15 @@
   display: contents;
 }
 
-.visual-identity--final .visual-identity__colors {
-  order: 2;
-}
-
 .visual-identity--final .visual-identity__bottom {
   display: contents;
-}
-
-.visual-identity--final .visual-identity__header {
-  order: 0;
-}
-
-.visual-identity--final
-  .visual-identity__main
-  > .visual-identity__card:first-child {
-  order: 1;
-}
-
-.visual-identity--final
-  .visual-identity__main
-  > .visual-identity__card:nth-child(2) {
-  order: 3;
-}
-
-.visual-identity--final .visual-identity__logos {
-  order: 4;
-}
-
-/* Full-width cards */
-
-.visual-identity--final .visual-identity__colors {
-  padding: 2rem;
-  gap: 2rem;
-  justify-content: flex-start;
 }
 
 .visual-identity__main .visual-identity__card > p {
   margin-bottom: 2.5rem;
 }
 
-/* Color palette */
-
-.visual-identity--final .visual-identity__color-group {
-  align-items: flex-start;
-}
-
-.visual-identity--final .visual-identity__color-image {
-  width: auto;
-  max-width: 100%;
-}
-
 /* LA SECONDE - Final color palette */
-
-.visual-identity--final .visual-identity__colors {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 1.5rem;
-}
 
 .visual-identity--final .visual-identity__color-palette {
   display: flex;
@@ -718,7 +848,6 @@
     gap: 1rem;
   }
 
-  .visual-identity__layout,
   .visual-identity__typography,
   .visual-identity__logo-grid {
     grid-template-columns: 1fr;
@@ -766,12 +895,17 @@
     max-height: none;
   }
 
-  .visual-identity__colors {
-    gap: 3rem;
+  .visual-identity__color-palette {
+    gap: 2rem;
   }
 
-  .visual-identity__color-group h3 {
-    align-self: center;
+  .visual-identity__swatches {
+    gap: 1rem;
+  }
+
+  .visual-identity__swatch {
+    width: 3.5rem;
+    height: 3.5rem;
   }
 
   .visual-identity__logo-grid {
@@ -807,16 +941,33 @@
     width: min(100%, 14rem);
   }
 
+  /* Rumly mobile layout */
+  .visual-identity--rumly .visual-identity__components {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-template-areas:
+      "primary"
+      "secondary"
+      "input"
+      "icons"
+      "profile";
+    gap: 2rem;
+  }
+
+  .visual-identity--rumly .visual-identity__component:nth-child(5) {
+    width: min(100%, 12rem);
+  }
+
   /* Lumina mobile layout */
   .visual-identity--lumina .visual-identity__components {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
     grid-template-areas:
       "primary"
       "secondary"
       "icons"
       "input"
       "mode"
-      "rating"
       "product";
 
     gap: 2rem;
