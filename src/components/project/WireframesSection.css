@@ -25,7 +25,7 @@
 .wireframes-section__inner {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 2rem;
 }
 
 .wireframes-section__header {
@@ -43,15 +43,20 @@
   max-width: 68rem;
 }
 
+/* Each group is a card, like the cards in Visual identity */
 .wireframes-section__group {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+
+  padding: 2rem;
+
+  background: var(--lysegraa);
+  border-radius: 3rem;
 }
 
 .wireframes-section__group-title {
   margin: 0;
-  text-align: center;
 }
 
 /* Arrange the onboarding wireframes */
@@ -112,10 +117,22 @@
   align-items: start;
 }
 
-/* In-app overview */
-.wireframes-section__item--in-app {
-  width: min(100%, 58rem);
+/* In-app: the overview split into labelled groups of screens */
+/* Limited width so the groups fall into two rows of similar width:
+   Browse & filter + Connect, then Chat + Map + Profiles */
+.wireframes-section__in-app {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: start;
+  gap: 3rem 5rem;
+
+  max-width: 56rem;
   margin-inline: auto;
+}
+
+.wireframes-section__item--in-app-part {
+  max-width: 100%;
 }
 
 .wireframes-section__image {
@@ -170,7 +187,12 @@
   }
 
   .wireframes-section__inner {
-    gap: 2rem;
+    gap: 1.5rem;
+  }
+
+  .wireframes-section__group {
+    padding: 1.5rem;
+    border-radius: 2rem;
   }
 
   .wireframes-section__header {
@@ -193,9 +215,12 @@
   }
 
   .wireframes-section__item--signup,
-  .wireframes-section__item--personalisation,
-  .wireframes-section__item--in-app {
+  .wireframes-section__item--personalisation {
     width: 100%;
+  }
+
+  .wireframes-section__in-app {
+    gap: 1.5rem;
   }
 
   .wireframes-section__group--phone .wireframes-section__image {

@@ -24,7 +24,10 @@ function WireframesSection({ data }) {
     (image) => image.caption === "Personalisation",
   );
 
-  const inApp = inAppGroup?.images?.[0];
+  const inAppImages = inAppGroup?.images ?? [];
+
+  // One wireframe screen in the in-app SVG is 196.5 units wide
+  const screenUnits = 196.5;
 
   return (
     <section className="wireframes-section">
@@ -43,7 +46,7 @@ function WireframesSection({ data }) {
           <>
             {onboardingGroup && (
               <section className="wireframes-section__group">
-                <h3 className="wireframes-section__group-title fed-h3">
+                <h3 className="wireframes-section__group-title">
                   {onboardingGroup.title}
                 </h3>
 
@@ -87,19 +90,39 @@ function WireframesSection({ data }) {
               </section>
             )}
 
-            {inApp && (
+            {inAppImages.length > 0 && (
               <section className="wireframes-section__group">
-                <h3 className="wireframes-section__group-title fed-h3">
+                <h3 className="wireframes-section__group-title">
                   {inAppGroup.title}
                 </h3>
 
-                <figure className="wireframes-section__item wireframes-section__item--in-app">
-                  <img
-                    className="wireframes-section__image"
-                    src={inApp.src}
-                    alt={inApp.alt}
-                  />
-                </figure>
+                <div className="wireframes-section__in-app">
+                  {inAppImages.map((image) => (
+                    <figure
+                      className="wireframes-section__item wireframes-section__item--in-app-part"
+                      key={image.caption}
+                      style={{
+                        // Same screen size as the onboarding wireframes
+                        width: `calc(var(--wireframe-screen-width) * ${
+                          image.viewBoxWidth / screenUnits
+                        })`,
+                      }}
+                    >
+                      <p>{image.caption}</p>
+
+                      <img
+                        className="wireframes-section__image"
+                        src={image.src}
+                        alt={image.alt}
+                        // The SVG file keeps its full-size ratio, so give the
+                        // image the ratio of the part it shows
+                        style={{
+                          aspectRatio: `${image.viewBoxWidth} / ${image.viewBoxHeight}`,
+                        }}
+                      />
+                    </figure>
+                  ))}
+                </div>
               </section>
             )}
           </>
@@ -113,7 +136,7 @@ function WireframesSection({ data }) {
               }`}
               key={group.title}
             >
-              <h3 className="wireframes-section__group-title fed-h3">
+              <h3 className="wireframes-section__group-title">
                 {group.title}
               </h3>
 

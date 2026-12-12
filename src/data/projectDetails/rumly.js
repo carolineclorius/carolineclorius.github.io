@@ -445,9 +445,44 @@ const rumly = {
 
           images: [
             {
-              src: inAppWireframes,
-              alt: "Rumly in-app wireframes",
-              caption: "In-app",
+              // Part of the in-app overview, cut out with an SVG view
+              src: `${inAppWireframes}#svgView(viewBox(46.5,0,621.5,426))`,
+              alt: "Rumly wireframes: home, search and filter screens",
+              caption: "Browse & filter",
+              viewBoxWidth: 621.5,
+              viewBoxHeight: 426,
+            },
+            {
+              // Part of the in-app overview, cut out with an SVG view
+              src: `${inAppWireframes}#svgView(viewBox(684,0,621.5,426))`,
+              alt: "Rumly wireframes: match, connection and request screens",
+              caption: "Connect",
+              viewBoxWidth: 621.5,
+              viewBoxHeight: 426,
+            },
+            {
+              // Part of the in-app overview, cut out with an SVG view
+              src: `${inAppWireframes}#svgView(viewBox(152.75,442,409,426))`,
+              alt: "Rumly wireframes: chat list and conversation screens",
+              caption: "Chat",
+              viewBoxWidth: 409,
+              viewBoxHeight: 426,
+            },
+            {
+              // Part of the in-app overview, cut out with an SVG view
+              src: `${inAppWireframes}#svgView(viewBox(577.75,442,196.5,426))`,
+              alt: "Rumly wireframe: map with housing",
+              caption: "Map",
+              viewBoxWidth: 196.5,
+              viewBoxHeight: 426,
+            },
+            {
+              // Part of the in-app overview, cut out with an SVG view
+              src: `${inAppWireframes}#svgView(viewBox(790.25,442,409,747.5))`,
+              alt: "Rumly wireframes: another user's profile and your own profile",
+              caption: "Profiles",
+              viewBoxWidth: 409,
+              viewBoxHeight: 747.5,
             },
           ],
         },
