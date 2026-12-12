@@ -78,14 +78,18 @@
 }
 
 .research-findings__scroll {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  min-width: 0;
+  box-sizing: border-box;
+
+  padding: 0 5rem 1rem max(5rem, calc((100vw - 100%) / 2));
+
   overflow-x: auto;
   overflow-y: hidden;
 
-  margin-right: calc(50% - 50vw);
-  padding-right: 5rem;
-  padding-bottom: 1rem;
-
   scroll-snap-type: x mandatory;
+  scroll-padding-left: max(5rem, calc((100vw - 100%) / 2));
   overscroll-behavior-inline: contain;
   scrollbar-width: thin;
 }
@@ -125,8 +129,8 @@
   }
 
   .research-findings__scroll {
-    margin-right: -2rem;
-    padding-right: 2rem;
+    padding-inline: calc((100vw - 100%) / 2);
+    scroll-padding-left: calc((100vw - 100%) / 2);
   }
 
   .research-findings__track {
