@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./FindingCard.css";
+import { getIconStyles } from "./opticalIcon";
 
 import quoteFrame from "../../assets/images/shared/quote-frame.svg";
 import smallQuoteFrame from "../../assets/images/shared/small-quote-frame.svg";
@@ -10,17 +11,23 @@ function FindingCard({ finding }) {
   const [expanded, setExpanded] = useState(false);
 
   const visibleQuotes = expanded ? finding.quotes : finding.quotes?.slice(0, 1);
+  const iconStyles = getIconStyles(finding.iconBox, finding.iconScale);
 
   return (
     <article className="finding-card">
       <div className="finding-card__label">
         {finding.icon && (
-          <img
-            className="finding-card__icon"
-            src={finding.icon}
-            alt=""
-            aria-hidden="true"
-          />
+          <span className="finding-card__icon-box">
+            <span className="finding-card__icon-crop" style={iconStyles.crop}>
+              <img
+                className="finding-card__icon"
+                src={finding.icon}
+                style={iconStyles.image}
+                alt=""
+                aria-hidden="true"
+              />
+            </span>
+          </span>
         )}
 
         <h3 className="finding-card__title">{finding.title}</h3>

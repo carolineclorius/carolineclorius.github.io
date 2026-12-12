@@ -165,6 +165,11 @@ const rumly = {
       findings: [
         {
           icon: oneFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [5, 5, 46, 38],
+          // Optical correction so this icon looks as large as the others
+          iconScale: 1.15,
           title: "Finding 1",
 
           heading: "Compatibility matters more than price",
@@ -186,6 +191,11 @@ const rumly = {
 
         {
           icon: twoFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [19.25, 7.25, 17.5, 33.5],
+          // Optical correction so this icon looks as large as the others
+          iconScale: 0.95,
           title: "Finding 2",
 
           heading: "Users rely on Facebook despite a poor experience",
@@ -211,6 +221,9 @@ const rumly = {
 
         {
           icon: threeFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [7.5, 7.5, 41, 33],
           title: "Finding 3",
 
           heading: "First impressions happen in seconds",
@@ -236,6 +249,9 @@ const rumly = {
 
         {
           icon: fourFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [7.5, 7.5, 41, 33],
           title: "Finding 4",
 
           heading: "Compatibility scores increase confidence",

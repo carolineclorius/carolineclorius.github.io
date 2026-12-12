@@ -12,7 +12,7 @@
 .finding-card__label {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 1rem;
   margin-bottom: 1rem;
 }
 
@@ -21,10 +21,25 @@
   color: var(--lys-orange);
 }
 
+/* Takes the icon's own width, so the space to the title is the same for
+   narrow and wide icons. FindingCard.jsx sizes each icon so they look
+   equally large */
+.finding-card__icon-box {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 2.25rem;
+}
+
+.finding-card__icon-crop {
+  display: block;
+  overflow: hidden;
+}
+
 .finding-card__icon {
   display: block;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
   object-fit: contain;
 }
 
@@ -128,9 +143,8 @@
     align-items: flex-start;
   }
 
-  .finding-card__icon {
-    width: 3rem;
-    height: 3rem;
+  .finding-card__icon-box {
+    height: 2rem;
   }
 
   .finding-card__quote {

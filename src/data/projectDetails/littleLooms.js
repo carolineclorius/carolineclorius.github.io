@@ -177,6 +177,11 @@ const littleLooms = {
       findings: [
         {
           icon: oneFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [6.5, 2.5, 43, 43],
+          // Optical correction so this icon looks as large as the others
+          iconScale: 1.08,
           title: "Finding 1",
 
           heading: "Primary decision-makers",
@@ -202,6 +207,9 @@ const littleLooms = {
 
         {
           icon: twoFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [10.5, 2.5, 35, 43],
           title: "Finding 2",
 
           heading: "Quality over price",
@@ -227,6 +235,9 @@ const littleLooms = {
 
         {
           icon: threeFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [6.5, 2.5, 43, 43],
           title: "Finding 3",
 
           heading: "Sustainability vs. aesthetics",
@@ -251,6 +262,11 @@ const littleLooms = {
 
         {
           icon: fourFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [6.5, 2.5, 43, 43],
+          // Optical correction so this icon looks as large as the others
+          iconScale: 0.95,
           title: "Finding 4",
 
           heading: "Product information matters",

@@ -137,6 +137,11 @@ const lumina = {
       findings: [
         {
           icon: oneOnlineFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [5, 5, 46, 38],
+          // Optical correction so this icon looks as large as the others
+          iconScale: 1.15,
           title: "Finding 1",
 
           heading: "Music creates shared moments",
@@ -154,6 +159,9 @@ const lumina = {
 
         {
           icon: twoOnlineFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [11.05, 4.7, 33.18, 39.76],
           title: "Finding 2",
 
           heading: "Quality and design drive interest",
@@ -172,6 +180,11 @@ const lumina = {
 
         {
           icon: threeOnlineFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [10.45, 9.99, 35.21, 27.44],
+          // Optical correction so this icon looks as large as the others
+          iconScale: 0.9,
           title: "Finding 3",
 
           heading: "Portability shapes product value",
@@ -214,6 +227,11 @@ const lumina = {
       findings: [
         {
           icon: oneFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [6.5, 13.5, 43, 21],
+          // Optical correction so this icon looks as large as the others
+          iconScale: 0.88,
           title: "Finding 1",
 
           heading: "Music shifts between personal and social moments",
@@ -231,6 +249,9 @@ const lumina = {
 
         {
           icon: twoFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [6.5, 2.5, 43, 43],
           title: "Finding 2",
 
           heading: "The speaker is part of the home",
@@ -248,6 +269,11 @@ const lumina = {
 
         {
           icon: threeFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [6.5, 2.5, 43, 43],
+          // Optical correction so this icon looks as large as the others
+          iconScale: 0.9,
           title: "Finding 3",
 
           heading: "The speaker needs to move with everyday life",
