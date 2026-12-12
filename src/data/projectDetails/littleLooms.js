@@ -112,30 +112,6 @@ const littleLooms = {
     },
   ],
 
-  process: [
-    {
-      title: "Discover",
-      items: [
-        "Problem and context",
-        "Research approach",
-        "Secondary research",
-        "Primary research",
-      ],
-    },
-    {
-      title: "Define",
-      items: ["Insights", "Persona", "HMW questions", "Design requirements"],
-    },
-    {
-      title: "Develop",
-      items: ["Wireframes", "Visual identity", "Design process", "Testing"],
-    },
-    {
-      title: "Deliver",
-      items: ["Prototyping", "Coded prototype", "Social media", "Mockup"],
-    },
-  ],
-
   discover: {
     problem: {
       title: "Problem and context",

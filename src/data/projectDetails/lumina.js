@@ -98,30 +98,6 @@ const lumina = {
     },
   ],
 
-  process: [
-    {
-      title: "Discover",
-      items: [
-        "Problem and context",
-        "Research approach",
-        "Online survey",
-        "Semi-structured interview",
-      ],
-    },
-    {
-      title: "Define",
-      items: ["Insights", "Persona", "HMW questions", "Design requirements"],
-    },
-    {
-      title: "Develop",
-      items: ["Wireframes", "Visual identity", "Design process", "Testing"],
-    },
-    {
-      title: "Deliver",
-      items: ["Prototyping", "Coded prototype", "Mockup"],
-    },
-  ],
-
   discover: {
     problem: {
       title: "Problem and context",

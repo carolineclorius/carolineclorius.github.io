@@ -6,7 +6,6 @@ import projectDetails from "../data/projectDetails";
 
 // Import project components
 import ProjectHero from "../components/project/ProjectHero";
-import ProjectProcess from "../components/project/ProjectProcess";
 import DiscoverSection from "../components/project/sections/DiscoverSection";
 import DefineSection from "../components/project/sections/DefineSection";
 import DevelopSection from "../components/project/sections/DevelopSection";
@@ -31,40 +30,15 @@ function ProjectPage() {
     <main className="page project-page">
       <ProjectHero project={project} />
 
-      {!["mellemrum", "vuuh", "la-seconde"].includes(slug) &&
-        project.process?.length > 0 && (
-          <ProjectProcess steps={project.process} />
-        )}
+      {project.discover && <DiscoverSection data={project.discover} />}
 
-      {project.discover && (
-        <DiscoverSection
-          data={project.discover}
-          hideProcessMarker={["mellemrum", "vuuh", "la-seconde"].includes(slug)}
-        />
-      )}
-
-      {project.define && (
-        <DefineSection
-          data={project.define}
-          hideProcessMarker={["mellemrum", "vuuh", "la-seconde"].includes(slug)}
-        />
-      )}
+      {project.define && <DefineSection data={project.define} />}
 
       {project.develop && (
-        <DevelopSection
-          data={project.develop}
-          project={project.project}
-          hideProcessMarker={["mellemrum", "vuuh", "la-seconde"].includes(slug)}
-        />
+        <DevelopSection data={project.develop} project={project.project} />
       )}
 
-      {project.deliver && (
-        <DeliverSection
-          data={project.deliver}
-          hideIcon={["mellemrum", "vuuh", "la-seconde"].includes(slug)}
-          hideProcessMarker={["mellemrum", "vuuh", "la-seconde"].includes(slug)}
-        />
-      )}
+      {project.deliver && <DeliverSection data={project.deliver} />}
 
       <ScrollToTopButton />
     </main>
