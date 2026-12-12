@@ -81,7 +81,7 @@ function DeliverSection({ data }) {
               },
             ]}
             layout="single"
-            className={data.mockup.className}
+            className={`image-gallery--framed ${data.mockup.className ?? ""}`}
           />
         </ScrollReveal>
       )}

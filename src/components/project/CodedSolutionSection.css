@@ -1,3 +1,22 @@
+/* Rounded section border (same frame as the result sections) */
+.coded-solution {
+  position: relative;
+  padding-block: 4rem;
+}
+
+.coded-solution::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+
+  border: 1px solid var(--graa);
+  border-radius: 5.5rem;
+
+  pointer-events: none;
+}
+
 .coded-solution {
   width: 100%;
 }

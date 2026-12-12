@@ -1,10 +1,10 @@
-/* LA SECONDE – Rounded section border */
-.prototype--la-seconde {
+/* Rounded section border (same frame as the result sections) */
+.prototype {
   position: relative;
   padding-block: 4rem;
 }
 
-.prototype--la-seconde::before {
+.prototype::before {
   content: "";
   position: absolute;
   inset-block: 0;
@@ -113,14 +113,23 @@
   align-self: start;
 }
 
-/* Rumly videos already contain their phone frames */
+/* Rumly videos already contain their phone frames.
+   17rem matches the other phones on the Rumly page */
 .prototype__framed-video {
   display: block;
   width: 100%;
-  max-width: 14rem;
+  max-width: 17rem;
   height: auto;
 
   border-radius: 2.2rem;
+}
+
+/* Little Looms: the desktop video is taller than the screen in the frame,
+   so crop from the bottom and keep the navigation at the top visible */
+.prototype:not(.prototype--lumina)
+  .prototype-device--desktop
+  .prototype-device__video {
+  object-position: top center;
 }
 
 /* Lumina: larger desktop devices */
@@ -143,22 +152,21 @@
   max-width: 44rem;
 }
 
-/* Lumina: slightly lower frame */
+/* Lumina: the frame is not scaled, and both videos sit exactly over the
+   screen in desktop.svg (x 12.3%, y 5.81%, 75.5% x 84.16%), with a little
+   bleed so no white shows and the "Macbook Air" label stays visible */
 .prototype--lumina .prototype-device--desktop .prototype-device__frame {
-  transform: translateY(0.1rem) scaleY(0.96);
-  transform-origin: top center;
+  transform: none;
 }
 
-/* Lumina: slightly lower video */
 .prototype--lumina .prototype-device--desktop .prototype-device__video {
-  top: 2%;
-  left: 12.295%;
-}
-
-/* Lumina - move only the coded video down */
-.prototype--lumina .prototype__item:last-child .prototype-device__video {
-  top: 4%;
-  left: 12.2946%;
+  top: 5.7%;
+  left: 12.2%;
+  width: 75.7%;
+  height: 84.4%;
+  border-radius: 0;
+  background: #000;
+  object-fit: cover;
 }
 
 /* LA SECONDE – Larger phone prototypes */
