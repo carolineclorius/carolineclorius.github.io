@@ -80,6 +80,8 @@
 
 .mellemrum-develop__panel img {
   display: block;
+  /* Rounded corners, same as the screenshots in LA SECONDE */
+  border-radius: 0.5rem;
   width: 100%;
   height: auto;
   object-fit: contain;
@@ -253,6 +255,7 @@
 
 .mellemrum-develop__comparison-image img {
   display: block;
+  border-radius: 0.5rem;
   width: 100%;
   height: auto;
   object-fit: contain;
@@ -308,6 +311,7 @@
 
 .mellemrum-develop__snippet-image img {
   display: block;
+  border-radius: 0.5rem;
   width: 100%;
   height: auto;
   object-fit: contain;

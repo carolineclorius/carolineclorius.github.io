@@ -29,13 +29,10 @@ import inAppWireframes from "../../assets/images/rumly/in-app.svg";
 
 //Visual identity
 import rumlyMoodboard from "../../assets/images/rumly/moodboard.svg";
-import rumlyPrimaryColors from "../../assets/images/rumly/primary-colors.svg";
-import rumlySecondaryColors from "../../assets/images/rumly/secondary-colors.svg";
 
 import rumlyPrimaryButton from "../../assets/images/rumly/primary-button.svg";
 import rumlySecondaryButtons from "../../assets/images/rumly/secondary-buttons.svg";
 import rumlyInputField from "../../assets/images/rumly/input-field.svg";
-import rumlyMatchScore from "../../assets/images/rumly/match-score.svg";
 import rumlyTopNavIcons from "../../assets/images/rumly/top-nav.svg";
 import rumlyFilteringIcons from "../../assets/images/rumly/filtering.svg";
 import rumlyBottomNavIcons from "../../assets/images/rumly/bot-nav.svg";
@@ -102,30 +99,6 @@ const rumly = {
     },
   ],
 
-  process: [
-    {
-      title: "Discover",
-      items: [
-        "Problem and context",
-        "Research approach",
-        "Competitor analysis",
-        "Primary research",
-      ],
-    },
-    {
-      title: "Define",
-      items: ["Insights", "Personas", "HMW questions", "Design requirements"],
-    },
-    {
-      title: "Develop",
-      items: ["Wireframes", "Visual identity", "Design process", "Testing"],
-    },
-    {
-      title: "Deliver",
-      items: ["Prototyping", "Coded prototype", "Mockup"],
-    },
-  ],
-
   discover: {
     problem: {
       title: "Problem and context",
@@ -189,6 +162,11 @@ const rumly = {
       findings: [
         {
           icon: oneFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [5, 5, 46, 38],
+          // Optical correction so this icon looks as large as the others
+          iconScale: 1.15,
           title: "Finding 1",
 
           heading: "Compatibility matters more than price",
@@ -210,6 +188,11 @@ const rumly = {
 
         {
           icon: twoFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [19.25, 7.25, 17.5, 33.5],
+          // Optical correction so this icon looks as large as the others
+          iconScale: 0.95,
           title: "Finding 2",
 
           heading: "Users rely on Facebook despite a poor experience",
@@ -235,6 +218,9 @@ const rumly = {
 
         {
           icon: threeFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [7.5, 7.5, 41, 33],
           title: "Finding 3",
 
           heading: "First impressions happen in seconds",
@@ -260,6 +246,9 @@ const rumly = {
 
         {
           icon: fourFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [7.5, 7.5, 41, 33],
           title: "Finding 4",
 
           heading: "Compatibility scores increase confidence",
@@ -456,9 +445,44 @@ const rumly = {
 
           images: [
             {
-              src: inAppWireframes,
-              alt: "Rumly in-app wireframes",
-              caption: "In-app",
+              // Part of the in-app overview, cut out with an SVG view
+              src: `${inAppWireframes}#svgView(viewBox(46.5,0,621.5,426))`,
+              alt: "Rumly wireframes: home, search and filter screens",
+              caption: "Browse & filter",
+              viewBoxWidth: 621.5,
+              viewBoxHeight: 426,
+            },
+            {
+              // Part of the in-app overview, cut out with an SVG view
+              src: `${inAppWireframes}#svgView(viewBox(684,0,621.5,426))`,
+              alt: "Rumly wireframes: match, connection and request screens",
+              caption: "Connect",
+              viewBoxWidth: 621.5,
+              viewBoxHeight: 426,
+            },
+            {
+              // Part of the in-app overview, cut out with an SVG view
+              src: `${inAppWireframes}#svgView(viewBox(152.75,442,409,426))`,
+              alt: "Rumly wireframes: chat list and conversation screens",
+              caption: "Chat",
+              viewBoxWidth: 409,
+              viewBoxHeight: 426,
+            },
+            {
+              // Part of the in-app overview, cut out with an SVG view
+              src: `${inAppWireframes}#svgView(viewBox(577.75,442,196.5,426))`,
+              alt: "Rumly wireframe: map with housing",
+              caption: "Map",
+              viewBoxWidth: 196.5,
+              viewBoxHeight: 426,
+            },
+            {
+              // Part of the in-app overview, cut out with an SVG view
+              src: `${inAppWireframes}#svgView(viewBox(790.25,442,409,747.5))`,
+              alt: "Rumly wireframes: another user's profile and your own profile",
+              caption: "Profiles",
+              viewBoxWidth: 409,
+              viewBoxHeight: 747.5,
             },
           ],
         },
@@ -502,18 +526,12 @@ const rumly = {
       colors: {
         primary: {
           title: "Primary colors",
-          image: {
-            src: rumlyPrimaryColors,
-            alt: "Rumly primary color palette",
-          },
+          values: ["#F67405", "#DAD74C", "#4B0129", "#FAF5EC"],
         },
 
         secondary: {
           title: "Secondary colors",
-          image: {
-            src: rumlySecondaryColors,
-            alt: "Rumly secondary color palette",
-          },
+          values: ["#29232A", "#F5DCE9", "#FFFBFB"],
         },
       },
 
@@ -540,13 +558,6 @@ const rumly = {
             image: {
               src: rumlyInputField,
               alt: "Rumly message input field",
-            },
-          },
-          {
-            title: "Match score",
-            image: {
-              src: rumlyMatchScore,
-              alt: "Rumly compatibility match score component",
             },
           },
           {
@@ -738,9 +749,7 @@ const rumly = {
     },
 
     reflection: [
-      "Research showed me that roomie matching is not only about practical compatibility, but also about trust, personality and everyday habits.",
-      "Translating user needs into the visual identity helped me understand how tone, colour and interaction design can make a sensitive process feel more reassuring.",
-      "Designing the matching experience taught me to balance detailed information with a simple and approachable user journey.",
+      "Research showed me that roomie matching is not only about practical compatibility, but also about trust, personality and everyday habits. Translating user needs into the visual identity helped me understand how tone, colour and interaction design can make a sensitive process feel more reassuring. Designing the matching experience taught me to balance detailed information with a simple and approachable user journey.",
     ],
   },
 };

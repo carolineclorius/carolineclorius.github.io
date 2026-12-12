@@ -1,11 +1,15 @@
 // Import component styles
 import "./DesignProcessSection.css";
 
-function DesignProcessSection({ data }) {
+function DesignProcessSection({ data, project }) {
   if (!data?.items?.length) return null;
 
   return (
-    <section className="design-process">
+    <section
+      className={`design-process ${
+        project ? `design-process--${project}` : ""
+      }`.trim()}
+    >
       <h2>{data.title}</h2>
 
       <div className="design-process__grid">

@@ -71,6 +71,43 @@ function VisualIdentitySection({ data, project, variant }) {
               </article>
             )}
 
+            {data.colors && (
+              <article className="visual-identity__colors">
+                {data.colors.title && <h3>{data.colors.title}</h3>}
+
+                {data.colors.description && <p>{data.colors.description}</p>}
+
+                <div className="visual-identity__color-palette">
+                  {["primary", "secondary"].map((type) => {
+                    const group = data.colors[type];
+
+                    if (!group) return null;
+
+                    return (
+                      <section
+                        className="visual-identity__color-group"
+                        key={type}
+                      >
+                        <h3>{group.title}</h3>
+
+                        <div className="visual-identity__swatches">
+                          {group.values?.map((color) => (
+                            <div
+                              className="visual-identity__swatch"
+                              key={color}
+                              style={{ backgroundColor: color }}
+                              title={color}
+                              aria-label={color}
+                            />
+                          ))}
+                        </div>
+                      </section>
+                    );
+                  })}
+                </div>
+              </article>
+            )}
+
             {data.typography?.items?.length > 0 && (
               <article className="visual-identity__card">
                 <h3>{data.typography.title}</h3>
@@ -164,72 +201,6 @@ function VisualIdentitySection({ data, project, variant }) {
             )}
           </div>
 
-          {data.colors && (
-            <aside className="visual-identity__colors">
-              {variant === "final" ? (
-                <>
-                  {data.colors.title && <h3>{data.colors.title}</h3>}
-
-                  {data.colors.description && <p>{data.colors.description}</p>}
-
-                  <div className="visual-identity__color-palette">
-                    {["primary", "secondary"].map((type) => {
-                      const group = data.colors[type];
-
-                      if (!group) return null;
-
-                      return (
-                        <section
-                          className="visual-identity__color-group"
-                          key={type}
-                        >
-                          <h3>{group.title}</h3>
-
-                          <div className="visual-identity__swatches">
-                            {group.values?.map((color) => (
-                              <div
-                                className="visual-identity__swatch"
-                                key={color}
-                                style={{ backgroundColor: color }}
-                                title={color}
-                                aria-label={color}
-                              />
-                            ))}
-                          </div>
-                        </section>
-                      );
-                    })}
-                  </div>
-                </>
-              ) : (
-                <>
-                  {data.colors.primary && (
-                    <section className="visual-identity__color-group">
-                      <h3>{data.colors.primary.title}</h3>
-
-                      <img
-                        className="visual-identity__color-image"
-                        src={data.colors.primary.image.src}
-                        alt={data.colors.primary.image.alt}
-                      />
-                    </section>
-                  )}
-
-                  {data.colors.secondary && (
-                    <section className="visual-identity__color-group">
-                      <h3>{data.colors.secondary.title}</h3>
-
-                      <img
-                        className="visual-identity__color-image"
-                        src={data.colors.secondary.image.src}
-                        alt={data.colors.secondary.image.alt}
-                      />
-                    </section>
-                  )}
-                </>
-              )}
-            </aside>
-          )}
         </div>
 
         <div className="visual-identity__bottom">
@@ -256,15 +227,18 @@ function VisualIdentitySection({ data, project, variant }) {
               {data.logos.description && <p>{data.logos.description}</p>}
 
               <div className="visual-identity__logo-grid">
-                {data.logos.items.map((item) => (
-                  <div className="visual-identity__logo" key={item.title}>
+                {data.logos.items.map((item, index) => (
+                  <div
+                    className="visual-identity__logo"
+                    key={item.title || index}
+                  >
                     <img
                       className="visual-identity__logo-image"
                       src={item.image.src}
                       alt={item.image.alt}
                     />
 
-                    <h4>{item.title}</h4>
+                    {item.title && <h4>{item.title}</h4>}
 
                     {item.description && <p>{item.description}</p>}
                   </div>

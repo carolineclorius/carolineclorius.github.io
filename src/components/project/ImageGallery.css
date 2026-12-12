@@ -2,6 +2,25 @@
   width: 100%;
 }
 
+/* Rounded section border (same frame as the result sections) */
+.image-gallery--framed {
+  position: relative;
+  padding-block: 4rem;
+}
+
+.image-gallery--framed::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+
+  border: 1px solid var(--graa);
+  border-radius: 5.5rem;
+
+  pointer-events: none;
+}
+
 .image-gallery__header {
   margin-bottom: 2rem;
 }
@@ -39,6 +58,12 @@
 
 .image-gallery--small .image-gallery__image {
   max-width: 28rem;
+}
+
+/* Mockups: same rounded corners in every project. The SVGs have their own
+   corner radius baked in (8-20px when shown), so use one that is larger */
+.image-gallery--framed .image-gallery__image {
+  border-radius: 1.25rem;
 }
 
 @media (max-width: 720px) {

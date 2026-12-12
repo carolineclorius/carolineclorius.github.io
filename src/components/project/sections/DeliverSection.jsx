@@ -1,7 +1,5 @@
 import { useCallback, useState } from "react";
 
-import SectionDivider from "../SectionDivider";
-import ProcessMarker from "../ProcessMarker";
 import PrototypeSection from "../PrototypeSection";
 import CodedSolutionSection from "../CodedSolutionSection";
 import ImageGallery from "../ImageGallery";
@@ -12,7 +10,7 @@ import ProjectDeliver from "../ProjectDeliver";
 
 import "./ProcessSections.css";
 
-function DeliverSection({ data, hideProcessMarker = false, hideIcon = false }) {
+function DeliverSection({ data }) {
   const [isCodedSolutionVisible, setIsCodedSolutionVisible] = useState(false);
 
   const handleCodedSolutionVisibility = useCallback((isVisible) => {
@@ -32,18 +30,6 @@ function DeliverSection({ data, hideProcessMarker = false, hideIcon = false }) {
 
   return (
     <section id="deliver" className="deliver-section">
-      {!hideProcessMarker && (
-        <ScrollReveal>
-          <SectionDivider />
-        </ScrollReveal>
-      )}
-
-      {!hideProcessMarker && (
-        <ScrollReveal delay={75} distance="0.75rem">
-          <ProcessMarker title="Deliver" number="04" progress={100} />
-        </ScrollReveal>
-      )}
-
       {data.projectDeliver && (
         <ScrollReveal delay={100}>
           <ProjectDeliver data={data.projectDeliver} />
@@ -95,7 +81,7 @@ function DeliverSection({ data, hideProcessMarker = false, hideIcon = false }) {
               },
             ]}
             layout="single"
-            className={data.mockup.className}
+            className={`image-gallery--framed ${data.mockup.className ?? ""}`}
           />
         </ScrollReveal>
       )}
@@ -105,7 +91,6 @@ function DeliverSection({ data, hideProcessMarker = false, hideIcon = false }) {
           <ReflectionSection
             items={data.reflection}
             title="Impact & reflection"
-            hideIcon={hideIcon}
           />
         </ScrollReveal>
       )}

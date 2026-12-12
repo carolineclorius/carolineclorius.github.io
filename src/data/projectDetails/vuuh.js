@@ -126,6 +126,9 @@ const vuuh = {
       items: [
         {
           icon: transitionIcon,
+          // Where the icon is drawn inside its SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [6.5, 4.5, 43, 39],
           title: "Finding 1 - Unclear transition from the success page to Vuuh",
           priority: "5/5 - HIGH PRIORITY",
 
@@ -149,6 +152,10 @@ const vuuh = {
 
         {
           icon: checkmarkIcon,
+          // Where the icon is drawn inside its SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [0, 0, 40, 40],
+          iconSvgSize: [40, 40],
           title: "Finding 2 - Lack of confirmation after installation",
           priority: "5/5 - HIGH PRIORITY",
 
@@ -166,6 +173,10 @@ const vuuh = {
 
         {
           icon: circleArrowIcon,
+          // Where the icon is drawn inside its SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [10.96, 2.5, 34.09, 43],
+          iconScale: 1.1,
           title: "Finding 3 - Unclear Shopify connection status",
           priority: "5/5 - HIGH PRIORITY",
 
@@ -184,6 +195,9 @@ const vuuh = {
 
         {
           icon: warningIcon,
+          // Where the icon is drawn inside its SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [6.5, 2.5, 43, 43],
           title: "Finding 4 - Lack of guidance when downloading demo orders",
           priority: "5/5 - HIGH PRIORITY",
 

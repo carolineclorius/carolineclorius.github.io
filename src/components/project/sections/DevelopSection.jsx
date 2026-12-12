@@ -1,5 +1,3 @@
-import SectionDivider from "../SectionDivider";
-import ProcessMarker from "../ProcessMarker";
 import ComparisonSection from "../ComparisonSection";
 
 import WireframesSection from "../WireframesSection";
@@ -16,21 +14,9 @@ import ScrollReveal from "./ScrollReveal";
 
 import "./ProcessSections.css";
 
-function DevelopSection({ data = {}, project, hideProcessMarker = false }) {
+function DevelopSection({ data = {}, project }) {
   return (
     <section id="develop" className="develop-section">
-      {!hideProcessMarker && (
-        <ScrollReveal>
-          <SectionDivider />
-        </ScrollReveal>
-      )}
-
-      {!hideProcessMarker && (
-        <ScrollReveal delay={75} distance="0.75rem">
-          <ProcessMarker title="Develop" number="03" />
-        </ScrollReveal>
-      )}
-
       {data.wireframes?.groups?.length > 0 && (
         <ScrollReveal delay={0}>
           <WireframesSection data={data.wireframes} />
@@ -70,7 +56,7 @@ function DevelopSection({ data = {}, project, hideProcessMarker = false }) {
           {["Mellemrum", "Vuuh"].includes(project) ? (
             <ProjectImprovements data={data.designProcess} />
           ) : (
-            <DesignProcessSection data={data.designProcess} />
+            <DesignProcessSection data={data.designProcess} project={project} />
           )}
         </ScrollReveal>
       )}
@@ -86,6 +72,7 @@ function DevelopSection({ data = {}, project, hideProcessMarker = false }) {
             changes={data.testing.changes}
             quote={data.testing.quote}
             imageSize={data.testing.imageSize}
+            project={project}
           />
         </ScrollReveal>
       )}

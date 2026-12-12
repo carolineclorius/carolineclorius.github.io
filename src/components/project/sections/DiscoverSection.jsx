@@ -1,5 +1,3 @@
-import SectionDivider from "../SectionDivider";
-import ProcessMarker from "../ProcessMarker";
 import ResearchSummary from "../ResearchSummary";
 import ResearchFindings from "../ResearchFindings";
 import MellemrumAudit from "../MellemrumAudit";
@@ -10,21 +8,9 @@ import "./ProcessSections.css";
 import "./DiscoverSection.css";
 import ScrollReveal from "./ScrollReveal";
 
-function DiscoverSection({ data, hideProcessMarker = false }) {
+function DiscoverSection({ data }) {
   return (
     <section id="discover" className="discover-section">
-      {!hideProcessMarker && (
-        <ScrollReveal>
-          <SectionDivider />
-        </ScrollReveal>
-      )}
-
-      {!hideProcessMarker && (
-        <ScrollReveal delay={75} distance="0.75rem">
-          <ProcessMarker title="Discover" number="01" progress={25} />
-        </ScrollReveal>
-      )}
-
       {(data.problem?.title || data.researchApproach?.title) && (
         <ScrollReveal delay={100}>
           <div className="discover-section__intro">

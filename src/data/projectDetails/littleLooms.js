@@ -35,9 +35,6 @@ import littleLoomsPhoneCheckoutPage from "../../assets/images/littlelooms/develo
 //visual identity
 import littleLoomsMoodboard from "../../assets/images/littlelooms/develop/visual-identity/moodboard.svg";
 
-import littleLoomsPrimaryColors from "../../assets/images/littlelooms/develop/visual-identity/primary-colors.svg";
-import littleLoomsSecondaryColors from "../../assets/images/littlelooms/develop/visual-identity/secondary-colors.svg";
-
 import littleLoomsPrimaryButtons from "../../assets/images/littlelooms/develop/visual-identity/primary-buttons.svg";
 import littleLoomsSecondaryButtons from "../../assets/images/littlelooms/develop/visual-identity/secondary-buttons.svg";
 import littleLoomsInputField from "../../assets/images/littlelooms/develop/visual-identity/input-field.svg";
@@ -112,30 +109,6 @@ const littleLooms = {
     },
   ],
 
-  process: [
-    {
-      title: "Discover",
-      items: [
-        "Problem and context",
-        "Research approach",
-        "Secondary research",
-        "Primary research",
-      ],
-    },
-    {
-      title: "Define",
-      items: ["Insights", "Persona", "HMW questions", "Design requirements"],
-    },
-    {
-      title: "Develop",
-      items: ["Wireframes", "Visual identity", "Design process", "Testing"],
-    },
-    {
-      title: "Deliver",
-      items: ["Prototyping", "Coded prototype", "Social media", "Mockup"],
-    },
-  ],
-
   discover: {
     problem: {
       title: "Problem and context",
@@ -201,6 +174,11 @@ const littleLooms = {
       findings: [
         {
           icon: oneFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [6.5, 2.5, 43, 43],
+          // Optical correction so this icon looks as large as the others
+          iconScale: 1.08,
           title: "Finding 1",
 
           heading: "Primary decision-makers",
@@ -226,6 +204,9 @@ const littleLooms = {
 
         {
           icon: twoFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [10.5, 2.5, 35, 43],
           title: "Finding 2",
 
           heading: "Quality over price",
@@ -251,6 +232,9 @@ const littleLooms = {
 
         {
           icon: threeFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [6.5, 2.5, 43, 43],
           title: "Finding 3",
 
           heading: "Sustainability vs. aesthetics",
@@ -275,6 +259,11 @@ const littleLooms = {
 
         {
           icon: fourFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [6.5, 2.5, 43, 43],
+          // Optical correction so this icon looks as large as the others
+          iconScale: 0.95,
           title: "Finding 4",
 
           heading: "Product information matters",
@@ -503,18 +492,12 @@ const littleLooms = {
       colors: {
         primary: {
           title: "Primary colors",
-          image: {
-            src: littleLoomsPrimaryColors,
-            alt: "Little Looms primary color palette",
-          },
+          values: ["#4A2F2C", "#F5EFE6", "#E8DCCD"],
         },
 
         secondary: {
           title: "Secondary colors",
-          image: {
-            src: littleLoomsSecondaryColors,
-            alt: "Little Looms secondary color palette",
-          },
+          values: ["#E9ACC8", "#BFD1F4", "#C7D38C", "#F4D77A", "#B8474F", "#F8B553"],
         },
       },
 
@@ -765,9 +748,7 @@ const littleLooms = {
     },
 
     reflection: [
-      "Research helped us balance a playful visual identity with the clarity needed in a retail experience.",
-      "Designing for both children and parents showed me how visual expression can build emotion while usability builds trust.",
-      "Developing the visual identity across the webshop and campaign material taught me the importance of a consistent brand experience.",
+      "Research helped us balance a playful visual identity with the clarity needed in a retail experience. Designing for both children and parents showed me how visual expression can build emotion while usability builds trust. Developing the visual identity across the webshop and campaign material taught me the importance of a consistent brand experience.",
     ],
   },
 };

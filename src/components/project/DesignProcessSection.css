@@ -39,9 +39,17 @@
 
 .design-process__image {
   display: block;
+  /* Rounded corners, same as the screenshots in LA SECONDE */
+  border-radius: 0.5rem;
   width: 50%;
   height: auto;
   margin-inline: auto;
+}
+
+/* Rumly: every phone on the page shows at the same width (17rem).
+   The SVG has 6px of padding around a 378px-wide phone. */
+.design-process--rumly .design-process__image {
+  width: min(100%, 17.54rem);
 }
 
 @media (max-width: 720px) {
@@ -64,5 +72,9 @@
 
   .design-process__image {
     width: min(100%, 12rem);
+  }
+
+  .design-process--rumly .design-process__image {
+    width: min(100%, 17.54rem);
   }
 }

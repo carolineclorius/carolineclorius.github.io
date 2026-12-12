@@ -1,5 +1,23 @@
 import "./VuuhFindings.css";
+import { getIconStyles } from "./opticalIcon";
 import arrowRight from "../../assets/images/shared/arrow-right.svg";
+
+// Same optical icon sizing as the finding cards in the other projects
+function FindingIcon({ finding }) {
+  if (!finding.iconBox) return <img src={finding.icon} alt="" />;
+
+  const styles = getIconStyles(
+    finding.iconBox,
+    finding.iconScale,
+    finding.iconSvgSize,
+  );
+
+  return (
+    <span className="vuuh-findings__icon-crop" style={styles.crop}>
+      <img src={finding.icon} alt="" style={styles.image} />
+    </span>
+  );
+}
 
 function VuuhFindings({ data, variant }) {
   return (
@@ -26,7 +44,7 @@ function VuuhFindings({ data, variant }) {
         {data.items.map((finding, index) => (
           <article className="vuuh-findings__card" key={index}>
             <div className="vuuh-findings__heading">
-              {finding.icon && <img src={finding.icon} alt="" />}
+              {finding.icon && <FindingIcon finding={finding} />}
               <h3>{finding.title}</h3>
             </div>
 

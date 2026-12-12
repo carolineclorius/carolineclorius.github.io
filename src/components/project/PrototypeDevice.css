@@ -144,6 +144,23 @@
   transform: scaleY(1);
 }
 
+/* Little Looms (prototype and coded solution): place the video exactly over
+   the white screen in desktop.svg so no white shows around it.
+   Screen in the SVG: x 139.5, y 37.125, 856.125 x 537.75 of 1134 x 639,
+   with the frame scaled 1.05 vertically. The white area reaches a little
+   further down than the rect, so the height includes some bleed. */
+.prototype:not(.prototype--lumina)
+  .prototype-device--desktop
+  .prototype-device__video,
+.coded-solution .prototype-device--desktop .prototype-device__video {
+  top: 3.5%;
+  left: 12.2%;
+  width: 75.7%;
+  height: 89.9%;
+  border-radius: 0;
+  background: #000;
+}
+
 /* Phone */
 .prototype-device--phone {
   width: 100%;
@@ -183,10 +200,13 @@
   transform: none;
 }
 
-/* Move only the Little Looms video further down */
+/* This frame is not scaled vertically, so the screen sits at
+   y 5.81% with a height of 84.16%. A little bleed hides the edges
+   without covering the "Macbook Air" label below the screen. */
 .prototype-device--desktop.prototype-device--little-looms
   .prototype-device__video {
-  top: 6.1%;
+  top: 5.7%;
+  height: 84.4%;
 }
 
 @media (max-width: 720px) {

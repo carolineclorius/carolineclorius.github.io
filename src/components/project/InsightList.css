@@ -47,15 +47,16 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* Align icon and text */
+/* Align icon and text. Left-aligned, so the icons start at the same
+   place in every insight and the texts line up below each other */
 .insight-list__item {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 1.25rem;
   background: var(--sand);
   border-radius: 3rem;
-  padding: 1.5rem;
+  padding: 1.5rem 2.5rem;
 }
 
 /* Style the insight icon */

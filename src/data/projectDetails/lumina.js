@@ -25,9 +25,6 @@ import luminaWireframe from "../../assets/images/lumina/develop/wireframes/wiref
 // Visual identity
 import luminaMoodboard from "../../assets/images/lumina/develop/visual-identity/moodboard.svg";
 
-import luminaPrimaryColors from "../../assets/images/lumina/develop/visual-identity/primary-colors.svg";
-import luminaSecondaryColors from "../../assets/images/lumina/develop/visual-identity/secondary-colors.svg";
-
 import luminaPrimaryButtons from "../../assets/images/lumina/develop/visual-identity/primary-buttons.svg";
 import luminaSecondaryButtons from "../../assets/images/lumina/develop/visual-identity/secondary-buttons.svg";
 import luminaInputField from "../../assets/images/lumina/develop/visual-identity/input-field.svg";
@@ -37,7 +34,6 @@ import luminaTopNavIcons from "../../assets/images/lumina/develop/visual-identit
 import luminaFolderIcons from "../../assets/images/lumina/develop/visual-identity/folder-icons.svg";
 import luminaOtherIcons from "../../assets/images/lumina/develop/visual-identity/other-icons.svg";
 
-import luminaColorRating from "../../assets/images/lumina/develop/visual-identity/color-rating.svg";
 import luminaProductCard from "../../assets/images/lumina/develop/visual-identity/product-card.svg";
 
 import luminaGraphicElements from "../../assets/images/lumina/develop/visual-identity/graphic-elements.svg";
@@ -98,30 +94,6 @@ const lumina = {
     },
   ],
 
-  process: [
-    {
-      title: "Discover",
-      items: [
-        "Problem and context",
-        "Research approach",
-        "Online survey",
-        "Semi-structured interview",
-      ],
-    },
-    {
-      title: "Define",
-      items: ["Insights", "Persona", "HMW questions", "Design requirements"],
-    },
-    {
-      title: "Develop",
-      items: ["Wireframes", "Visual identity", "Design process", "Testing"],
-    },
-    {
-      title: "Deliver",
-      items: ["Prototyping", "Coded prototype", "Mockup"],
-    },
-  ],
-
   discover: {
     problem: {
       title: "Problem and context",
@@ -161,6 +133,11 @@ const lumina = {
       findings: [
         {
           icon: oneOnlineFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [5, 5, 46, 38],
+          // Optical correction so this icon looks as large as the others
+          iconScale: 1.15,
           title: "Finding 1",
 
           heading: "Music creates shared moments",
@@ -178,6 +155,9 @@ const lumina = {
 
         {
           icon: twoOnlineFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [11.05, 4.7, 33.18, 39.76],
           title: "Finding 2",
 
           heading: "Quality and design drive interest",
@@ -196,6 +176,11 @@ const lumina = {
 
         {
           icon: threeOnlineFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [10.45, 9.99, 35.21, 27.44],
+          // Optical correction so this icon looks as large as the others
+          iconScale: 0.9,
           title: "Finding 3",
 
           heading: "Portability shapes product value",
@@ -238,6 +223,11 @@ const lumina = {
       findings: [
         {
           icon: oneFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [6.5, 13.5, 43, 21],
+          // Optical correction so this icon looks as large as the others
+          iconScale: 0.88,
           title: "Finding 1",
 
           heading: "Music shifts between personal and social moments",
@@ -255,6 +245,9 @@ const lumina = {
 
         {
           icon: twoFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [6.5, 2.5, 43, 43],
           title: "Finding 2",
 
           heading: "The speaker is part of the home",
@@ -272,6 +265,11 @@ const lumina = {
 
         {
           icon: threeFindingIcon,
+          // Where the icon is drawn inside its 56x48 SVG (x, y, width, height),
+          // used to size the icons evenly
+          iconBox: [6.5, 2.5, 43, 43],
+          // Optical correction so this icon looks as large as the others
+          iconScale: 0.9,
           title: "Finding 3",
 
           heading: "The speaker needs to move with everyday life",
@@ -442,20 +440,12 @@ const lumina = {
       colors: {
         primary: {
           title: "Primary colors",
-
-          image: {
-            src: luminaPrimaryColors,
-            alt: "Lumina Audio primary color palette",
-          },
+          values: ["#282119", "#65371F", "#E6D8BD", "#FAFAFA"],
         },
 
         secondary: {
           title: "Secondary colors",
-
-          image: {
-            src: luminaSecondaryColors,
-            alt: "Lumina Audio secondary color palette",
-          },
+          values: ["#A54D27", "#C97338"],
         },
       },
 
@@ -531,15 +521,6 @@ const lumina = {
             ],
           },
           {
-            title: "Color and rating indications",
-            layout: "rating",
-
-            image: {
-              src: luminaColorRating,
-              alt: "Lumina Audio color selectors and rating indicators",
-            },
-          },
-          {
             title: "Product card",
             layout: "product",
 
@@ -564,12 +545,10 @@ const lumina = {
 
       logos: {
         title: "Logo",
+        description: "The complete logo used as the main brand identifier.",
 
         items: [
           {
-            title: "Primary logo",
-            description: "The complete logo used as the main brand identifier.",
-
             image: {
               src: luminaPrimaryLogo,
               alt: "Lumina Audio primary logo",
@@ -689,9 +668,7 @@ const lumina = {
     },
 
     reflection: [
-      "Research challenged my initial focus on the product and showed that the moments around music were just as important.",
-      "Combining survey data with interviews helped turn broad patterns into a clear design direction.",
-      "User testing showed how small changes in hierarchy and presentation could make the experience clearer and more engaging.",
+      "Research challenged my initial focus on the product and showed that the moments around music were just as important. Combining survey data with interviews helped turn broad patterns into a clear design direction. User testing showed how small changes in hierarchy and presentation could make the experience clearer and more engaging.",
     ],
   },
 };
