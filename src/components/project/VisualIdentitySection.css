@@ -41,7 +41,7 @@
 }
 
 .visual-identity__description {
-  max-width: 68rem;
+  max-width: var(--text-width);
 }
 
 /* Main layout */
@@ -69,7 +69,7 @@
 }
 
 .visual-identity__graphic-elements p {
-  max-width: 65rem;
+  max-width: var(--text-width);
   margin-bottom: 3rem;
 }
 
@@ -692,7 +692,7 @@
 
 .visual-identity--lumina .visual-identity__graphic-elements p,
 .visual-identity--lumina .visual-identity__logos > p {
-  max-width: 65rem;
+  max-width: var(--text-width);
   margin: 0 0 2rem;
 }
 

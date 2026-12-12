@@ -28,7 +28,7 @@
 
 /* Limit the introductory text */
 .insight-list__description {
-  max-width: 42rem;
+  max-width: var(--text-width);
 }
 
 /* Arrange insights in two columns */

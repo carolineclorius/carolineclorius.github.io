@@ -37,7 +37,7 @@
 }
 
 .research-findings__description {
-  max-width: 43rem;
+  max-width: var(--text-width);
   line-height: 1.5;
 }
 
@@ -68,8 +68,8 @@
 
 .research-findings__fact img {
   display: block;
-  width: 3rem;
-  height: 3rem;
+  width: 2.5rem;
+  height: 2.5rem;
   object-fit: contain;
 }
 
@@ -126,6 +126,12 @@
     gap: 1.5rem;
     padding-block: 1.5rem;
     border-radius: 2rem;
+  }
+
+  /* Same size as the stats icons in the Vuuh heuristic evaluation */
+  .research-findings__fact img {
+    width: 2rem;
+    height: 2rem;
   }
 
   .research-findings__scroll {

@@ -25,7 +25,7 @@ function ComparisonSection({
         <h2>{title}</h2>
 
         {description && (
-          <h3 className="comparison-section__description">{description}</h3>
+          <p className="comparison-section__description">{description}</p>
         )}
       </div>
 
